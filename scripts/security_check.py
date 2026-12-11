@@ -86,15 +86,16 @@ for relpath in HTML_FILES:
                   f"{relpath}: missing in-page anchor #{fragment}")
             continue
         parsed = urlsplit(raw_url)
+        if parsed.scheme.lower() == "javascript":
+            errors.append(f"{relpath}: javascript: URL found: {raw_url}")
+            continue
+        if parsed.scheme.lower() in ("mailto", "tel", "data"):
+            continue
         if parsed.scheme or parsed.netloc:
             if target == "_blank":
                 rel_tokens = set(rel.lower().split())
                 check({"noopener", "noreferrer"}.issubset(rel_tokens),
                       f"{relpath}: external _blank link lacks noopener noreferrer: {raw_url}")
-            continue
-        if raw_url.startswith(("mailto:", "tel:", "data:", "javascript:")):
-            check(not raw_url.lower().startswith("javascript:"),
-                  f"{relpath}: javascript: URL found.")
             continue
         path = unquote(parsed.path)
         if not path:

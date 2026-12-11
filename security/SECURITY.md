@@ -4,23 +4,48 @@ This repository contains a static portfolio website. It does not intentionally c
 
 ## Security design
 
-- The site uses local HTML, CSS, JavaScript and image assets. It does not require a runtime framework, package manager or third-party JavaScript library.
-- The site does not include forms, authentication, payment processing, analytics scripts or embedded third-party widgets.
-- JavaScript is limited to the responsive navigation and current-year display. It does not process untrusted HTML or use `eval`, `innerHTML` or dynamic code execution.
-- A Content Security Policy is declared in the HTML to restrict scripts, styles, images and other resource types to the site itself, with data URLs permitted for images only.
-- External profile links use `rel="noopener noreferrer"` when opened in a new tab.
+- The site uses local HTML, CSS, JavaScript, image and PDF assets. It has no server-side application, database, login, payment flow, visitor form or third-party runtime library.
+- JavaScript is limited to responsive navigation and the current-year display. It does not process untrusted HTML or use `eval`, `innerHTML` or dynamic code execution.
+- The homepage and JEHSL case study use a restrictive meta-delivered Content Security Policy (CSP): same-origin scripts, styles, images and fonts; no connections, frames, media, objects or workers; no forms; no base URL override; and HTTPS upgrade for insecure resource requests.
+- Both pages set a restrictive referrer policy.
+- External profile links opened in a new tab use `rel="noopener noreferrer"`.
+- A GitHub Actions workflow runs repository-level checks for CSP presence, inline script/event-handler regressions, unsafe JavaScript patterns, broken local links and missing local assets.
+- Dependabot checks GitHub Actions workflow dependencies for updates.
 
-## Hosting considerations
+## Hosting limitations
 
-GitHub Pages controls the HTTP response headers for the hosted site. A meta-delivered Content Security Policy cannot replace response headers such as `Strict-Transport-Security`, `X-Content-Type-Options`, `Referrer-Policy` or `Permissions-Policy`. These should be configured at an appropriate hosting or proxy layer if available. Do not assume that a repository file can configure arbitrary GitHub Pages response headers.
+GitHub Pages controls the HTTP response headers for the hosted site. A meta-delivered CSP is useful but is not equivalent to an HTTP response header. In particular, directives such as `frame-ancestors` cannot be enforced through a CSP meta element. The repository cannot set arbitrary response headers for GitHub Pages.
 
-## Maintenance
+Where a supported hosting layer or reverse proxy is introduced, configure and verify response headers there, including:
+- `Strict-Transport-Security` (only when the whole site is HTTPS-ready and the host supports it)
+- `X-Content-Type-Options: nosniff`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Permissions-Policy` with only required browser features enabled
+- `Content-Security-Policy` as an HTTP response header, including `frame-ancestors 'none'`
 
-- Keep the site dependency-light and review any proposed third-party resource before adding it.
-- Do not commit passwords, API keys, private keys, personal identity documents or other secrets.
-- Review changes before merging them into the deployment branch.
-- Re-test navigation, links, responsive layouts and browser console output after changes.
+Do not add a second, conflicting CSP at a proxy without testing it. Multiple CSP policies are enforced together and can unintentionally break the site.
+
+## Repository and account security
+
+- Keep the `main` deployment branch protected from direct pushes, force pushes and deletion where GitHub plan and repository settings permit.
+- Prefer pull requests from `portfolio-upgrade` into `main`; review the diff and automated checks before merging.
+- Enable two-factor authentication or a passkey on the GitHub account and keep recovery methods secure.
+- Enable GitHub secret scanning and push protection if available for the repository/account.
+- Keep GitHub Actions permissions read-only unless a workflow genuinely needs more.
+- Never commit passwords, API keys, private keys, access tokens, identity documents or other secrets.
+
+## Testing status and limitations
+
+The repository workflow performs source-level checks. A passing workflow is not a penetration test and does not prove the deployed site is free of vulnerabilities.
+
+Before describing the live site as security-reviewed:
+1. Run the workflow and resolve any failures.
+2. Review the deployed site's HTTP response headers and TLS configuration.
+3. Check the deployed pages and downloadable CV in a browser.
+4. Reassess after adding forms, analytics, third-party scripts, embedded content, authentication or any backend service.
+
+The CV is intentionally public. Visitors can download and retain copies, so only information intended for public distribution should be included.
 
 ## Reporting
 
-For a security concern about this portfolio repository, contact the repository owner through the public contact details on the website. Please do not include sensitive personal information in a public issue.
+For a security concern about this portfolio repository, contact the repository owner through the public contact details on the website. Do not include sensitive personal information in a public issue.

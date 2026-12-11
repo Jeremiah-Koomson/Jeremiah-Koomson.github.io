@@ -1,399 +1,151 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Jeremiah Koomson | Computer Science, Cybersecurity and IT Operations">
-<title>Jeremiah Koomson | Professional Portfolio</title>
-<style>
-:root {
-  --navy:#17263b;
-  --blue:#2563eb;
-  --pale:#f4f7fc;
-  --text:#526176;
-  --border:#e3e9f1;
-}
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
-body {
-  margin:0;
-  color:var(--navy);
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.7;
-}
-a {text-decoration:none}
-.container {width:min(1100px,90%);margin:auto}
-header {
-  position:sticky;top:0;background:#ffffffed;
-  border-bottom:1px solid var(--border);z-index:10;
-}
-nav {
-  min-height:72px;display:flex;align-items:center;
-  justify-content:space-between;gap:20px;
-}
-.logo {font-size:25px;font-weight:800;color:var(--navy)}
-.logo span {color:var(--blue)}
-nav .links {display:flex;gap:22px;flex-wrap:wrap}
-nav a {color:#46566d;font-size:14px;font-weight:600}
-nav a:hover {color:var(--blue)}
-.hero {background:var(--pale);padding:85px 0}
-.hero-grid {
-  display:grid;grid-template-columns:1.3fr .7fr;
-  align-items:center;gap:65px;
-}
-.eyebrow {
-  color:var(--blue);font-size:12px;
-  font-weight:bold;letter-spacing:2px;
-}
-h1 {font-size:clamp(45px,7vw,76px);line-height:1.05;margin:18px 0}
-h1 span {color:var(--blue)}
-h2 {font-size:clamp(27px,4vw,39px);line-height:1.2;margin:8px 0 22px}
-h3 {margin:0 0 8px}
-p {color:var(--text)}
-.hero-lead {font-size:21px;color:#30445f}
-.buttons {display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.btn {
-  padding:12px 19px;border-radius:7px;
-  font-weight:bold;display:inline-block;font-size:14px;
-}
-.primary {background:var(--blue);color:white}
-.secondary {border:1px solid #cbd5e1;color:var(--navy);background:white}
-.photo-card {
-  background:white;padding:14px;border:1px solid var(--border);
-  border-radius:18px;box-shadow:0 18px 45px #17263b16;
-}
-.photo-placeholder {
-  min-height:390px;border-radius:12px;background:#eaf0f8;
-  display:flex;flex-direction:column;align-items:center;
-  justify-content:center;text-align:center;color:#64748b;
-  border:2px dashed #aabbd1;padding:20px;
-}
-.photo-placeholder .silhouette {
-  width:115px;height:115px;border-radius:50%;
-  background:#c5d2e4;margin-bottom:20px;position:relative;
-}
-.photo-placeholder .silhouette:after {
-  content:"";position:absolute;width:180px;height:95px;
-  border-radius:100px 100px 20px 20px;
-  background:#c5d2e4;top:120px;left:50%;transform:translateX(-50%);
-}
-.photo-placeholder strong {margin-top:110px;font-size:12px;letter-spacing:1px}
-.photo-placeholder small {margin-top:5px}
-section {padding:80px 0}
-.soft {background:var(--pale)}
-.intro {max-width:850px}
-.section-heading {
-  display:flex;justify-content:space-between;
-  align-items:end;gap:30px;margin-bottom:35px;
-}
-.section-heading p {max-width:390px}
-.timeline {border-top:1px solid var(--border)}
-.job {
-  display:grid;grid-template-columns:190px 1fr;
-  gap:25px;padding:25px 0;border-bottom:1px solid var(--border);
-}
-.date {color:var(--blue);font-size:14px;font-weight:bold}
-.company {font-weight:bold;color:#718096}
-ul {color:var(--text);padding-left:20px}
-.cards {display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.card {
-  background:white;border:1px solid var(--border);
-  padding:24px;border-radius:12px;
-}
-.card p {font-size:14px;margin-bottom:0}
-.number {font-size:12px;color:var(--blue);font-weight:bold}
-.tags {display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}
-.tags span {
-  background:#edf3ff;color:#315b9d;
-  padding:4px 9px;border-radius:20px;font-size:11px;
-}
-.two-col {display:grid;grid-template-columns:1fr 1fr;gap:60px}
-.education-item,.cert-item {
-  padding:16px 0;border-bottom:1px solid var(--border);
-}
-.education-item small {color:#718096}
-.cert-item strong,.cert-item span {display:block}
-.cert-item span {font-size:13px;color:#718096}
-.pills {display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
-.pills span {
-  background:white;border:1px solid var(--border);
-  padding:9px 14px;border-radius:30px;font-size:13px;color:#46566d;
-}
-.contact {background:var(--navy);color:white}
-.contact h2 {max-width:600px}
-.contact p {color:#c2ccda}
-.contact a {color:white}
-.contact-box {
-  background:#213650;padding:25px;border-radius:12px;
-  border:1px solid #3a506d;
-}
-.contact-box small {display:block;color:#a9bdd6;margin-top:15px}
-footer {background:#101d2e;color:#aab7c9;padding:20px 0;font-size:13px}
-footer .container {display:flex;justify-content:space-between;gap:15px}
-@media(max-width:800px) {
-  nav {padding:15px 0;align-items:flex-start;flex-direction:column}
-  nav .links {gap:13px}
-  .hero-grid,.two-col {grid-template-columns:1fr}
-  .photo-card {max-width:330px;margin:auto}
-  .cards {grid-template-columns:1fr 1fr}
-  .section-heading {display:block}
-}
-@media(max-width:550px) {
-  .cards {grid-template-columns:1fr}
-  .job {grid-template-columns:1fr;gap:5px}
-  section {padding:60px 0}
-  .hero {padding:60px 0}
-  footer .container {flex-direction:column}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jeremiah Koomson is a cybersecurity-focused computer science graduate building practical skills in SOC operations, cloud security and digital forensics.">
+  <meta name="theme-color" content="#0b1220">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>Jeremiah Koomson | Cybersecurity</title>
+  <link rel="preload" href="profile-photo.jpg" as="image">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
 </head>
 <body>
-
-<header>
-<nav class="container">
-  <a class="logo" href="#home">JK<span>.</span></a>
-  <div class="links">
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#education">Education</a>
-    <a href="#contact">Contact</a>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="#home" aria-label="Jeremiah Koomson home">JK<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#focus">Focus</a><a href="#projects">Projects</a>
+      <a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact" class="nav-contact">Contact</a>
+    </nav>
   </div>
-</nav>
 </header>
-
-<main>
-<section class="hero" id="home">
-<div class="container hero-grid">
-  <div>
-    <div class="eyebrow">COMPUTER SCIENCE · CYBERSECURITY · IT OPERATIONS</div>
-    <h1>Jeremiah<br><span>Koomson</span></h1>
-    <p class="hero-lead">Developing practical skills across cybersecurity, digital forensics and IT operations.</p>
-    <p>I am a Computer Science graduate pursuing an MSc in Cybersecurity &amp; Digital Forensics at GIMPA. I have a strong interest in technology, system administration, network security and digital investigations.</p>
-    <div class="buttons">
-      <a class="btn primary" href="#contact">Contact Me</a>
-      <a class="btn secondary" href="#experience">View Experience</a>
-    </div>
-    <p>Based in Kasoa, Ghana</p>
-  </div>
-
-  <div class="photo-card">
-    <div class="photo-card">
-    <img
-    src="profile-photo.jpg"
-    alt="Jeremiah Koomson"
-    style="width:100%;border-radius:12px;display:block"
-    >
-</div>
-  </div>
-</div>
-</section>
-
-<section id="about">
-<div class="container intro">
-  <div class="eyebrow">ABOUT ME</div>
-  <h2>Technology, practical experience and continuous learning.</h2>
-  <p>My background combines academic training in Computer Science with experience in IT and administrative support, field supervision, customer service and team leadership. I value accuracy, responsibility, communication and learning through practical work.</p>
-</div>
-</section>
-
-<section class="soft" id="experience">
-<div class="container">
-  <div class="eyebrow">CAREER HISTORY</div>
-  <h2>Professional Experience</h2>
-  <div class="timeline">
-
-    <article class="job">
-      <div class="date">National Service</div>
-      <div>
-        <h3>National Service Personnel</h3>
-        <div class="company">Coronation Insurance · Ghana</div>
-        <p>Supported insurance operations and administrative processes, including policy documentation, third-party policy processes, certificate printing, filing and records management.</p>
+<main id="main">
+  <section class="hero section-anchor" id="home">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-mark"></span> CYBERSECURITY · GHANA</p>
+        <h1>Building practical skills to <span>secure</span> digital systems.</h1>
+        <p class="hero-role">Cybersecurity Professional</p>
+        <p class="hero-intro">Cybersecurity | SOC &amp; Security Operations | Cloud Security | Digital Forensics</p>
+        <p class="body-copy">I am a Computer Science graduate with postgraduate studies in Digital Forensics and Cybersecurity. I am developing practical capabilities through hands-on infrastructure labs, security learning and continuous technical practice.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href="#contact">Get in touch</a>
+        </div>
+        <div class="hero-meta"><span>Kasoa, Ghana</span><span>Open to opportunities and collaboration</span></div>
       </div>
-    </article>
+      <aside class="profile-panel" aria-label="Profile">
+        <div class="profile-frame"><img src="profile-photo.jpg" alt="Portrait of Jeremiah Koomson" width="640" height="800"></div>
+        <div class="profile-caption"><div><strong>Jeremiah Koomson</strong><span>Cybersecurity · Digital Forensics</span></div><span class="profile-index">GH / 001</span></div>
+      </aside>
+    </div>
+    <div class="hero-gridline" aria-hidden="true"></div>
+  </section>
 
-    <article class="job">
-      <div class="date">May – July 2024</div>
-      <div>
-        <h3>Intern</h3>
-        <div class="company">Ghana Revenue Authority</div>
-        <ul>
-          <li>Assisted with IT and administrative operations.</li>
-          <li>Supported staff with system usage, data handling and record management.</li>
-          <li>Gained experience within a public-sector organization.</li>
+  <section class="section section-about section-anchor" id="about">
+    <div class="container two-column">
+      <div><p class="eyebrow">01 / ABOUT</p><h2>Curious by nature.<br><span>Practical by approach.</span></h2></div>
+      <div class="about-copy">
+        <p class="lead">My path combines computer science education with experience in IT and administrative support, field supervision, customer service and team leadership.</p>
+        <p>I am particularly interested in how organisations protect identities, endpoints, networks and cloud environments. I enjoy learning by building systems, testing configurations, reviewing what happens and documenting what I learn.</p>
+        <p>My current personal lab, Jeremiah Enterprise Hybrid Security Lab (JEHSL), is where I am developing practical experience in enterprise infrastructure and security operations. It is a learning environment, not a production or client deployment.</p>
+        <div class="about-facts"><div><strong>2022–2025</strong><span>BSc Computer Science</span></div><div><strong>GIMPA</strong><span>Postgraduate studies</span></div><div><strong>Kasoa</strong><span>Ghana</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-focus section-anchor" id="focus">
+    <div class="container">
+      <div class="section-heading"><div><p class="eyebrow">02 / TECHNICAL INTERESTS</p><h2>Areas I am developing.</h2></div><p>My focus areas connect infrastructure, monitoring, investigation and security improvement.</p></div>
+      <div class="focus-grid">
+        <article class="focus-card"><span class="card-index">01</span><div class="focus-icon" aria-hidden="true">⌁</div><h3>SOC &amp; Security Operations</h3><p>Security monitoring concepts, log analysis, alert investigation, triage and incident response workflows.</p><span class="level-label">Developing</span></article>
+        <article class="focus-card"><span class="card-index">02</span><div class="focus-icon" aria-hidden="true">⌘</div><h3>Cloud &amp; Identity Security</h3><p>Cloud security foundations, identity and access management, Azure and Microsoft Entra ID.</p><span class="level-label">Developing</span></article>
+        <article class="focus-card"><span class="card-index">03</span><div class="focus-icon" aria-hidden="true">⌕</div><h3>Digital Forensics</h3><p>Digital investigation concepts, evidence handling, OSINT and network analysis foundations.</p><span class="level-label">Developing</span></article>
+        <article class="focus-card"><span class="card-index">04</span><div class="focus-icon" aria-hidden="true">⌬</div><h3>Penetration Testing</h3><p>Authorised security testing in controlled lab environments, vulnerability assessment and remediation.</p><span class="level-label">Planned lab work</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-projects section-anchor" id="projects">
+    <div class="container">
+      <div class="section-heading"><div><p class="eyebrow">03 / SELECTED WORK</p><h2>Projects &amp; practical labs.</h2></div><p>Hands-on learning documented honestly, with current implementation separated from future plans.</p></div>
+      <article class="featured-project">
+        <div class="featured-visual">
+          <div class="visual-topline"><span>JEHSL / LAB ENVIRONMENT</span><span>PROJECT 001</span></div>
+          <div class="network-map" aria-hidden="true"><div class="node node-core">JEHSL</div><div class="node node-server">DC01</div><div class="node node-client">WIN11</div><div class="node node-kali">KALI</div><div class="node node-future">SOC / SIEM</div><i class="link link-one"></i><i class="link link-two"></i><i class="link link-three"></i><i class="link link-four"></i></div>
+          <div class="visual-foot"><span>HYBRID ENTERPRISE SECURITY LAB</span><span>BUILD · TEST · INVESTIGATE</span></div>
+        </div>
+        <div class="featured-content"><p class="eyebrow">FLAGSHIP PERSONAL PROJECT</p><h3>Jeremiah Enterprise Hybrid Security Lab</h3><p>A staged hybrid enterprise lab for learning infrastructure administration, security monitoring, authorised penetration testing and digital forensic investigation.</p><div class="tag-list"><span>Proxmox</span><span>Windows Server 2022</span><span>Active Directory</span><span>Kali Linux</span></div><a class="text-link" href="projects/jehsl.html">Explore JEHSL <span aria-hidden="true">↗</span></a></div>
+      </article>
+      <div class="project-grid">
+        <article class="project-card"><div class="project-graphic graphic-directory"><span>WINDOWS / DIRECTORY SERVICES</span><div class="server-racks" aria-hidden="true"><i></i><i></i><i></i></div></div><div class="project-card-body"><p class="eyebrow">LAB COMPONENT 02</p><h3>Windows Server &amp; Active Directory</h3><p>Windows Server 2022 domain controller, DNS and a Windows 11 domain-joined client in the lab.</p><span class="project-state">Implemented lab component</span></div></article>
+        <article class="project-card"><div class="project-graphic graphic-virtual"><span>VIRTUALISATION / COMPUTE</span><div class="virtual-stack" aria-hidden="true"><i></i><i></i><i></i></div></div><div class="project-card-body"><p class="eyebrow">LAB COMPONENT 03</p><h3>Proxmox Virtualisation</h3><p>Self-managed virtualisation host used to build and operate the lab's virtual machines.</p><span class="project-state">Implemented lab component</span></div></article>
+      </div>
+      <p class="disclaimer">These are personal learning projects. Planned capabilities are labelled as planned and are not presented as completed deployments or professional client engagements.</p>
+    </div>
+  </section>
+
+  <section class="section section-skills">
+    <div class="container two-column">
+      <div><p class="eyebrow">04 / TECHNICAL TOOLKIT</p><h2>Foundations I am building on.</h2><p class="body-copy">A practical mix of systems, networking and security knowledge, supported by ongoing study and lab work.</p></div>
+      <div class="skill-groups">
+        <div class="skill-row"><h3>Systems &amp; infrastructure</h3><p>Windows Server 2022 · Active Directory · DNS · Linux · Proxmox · Virtualisation</p></div>
+        <div class="skill-row"><h3>Security &amp; investigation</h3><p>Cybersecurity fundamentals · OSINT · Introductory network analysis · Kali Linux</p></div>
+        <div class="skill-row"><h3>Networking</h3><p>TCP/IP fundamentals · Network configuration · Network segmentation concepts</p></div>
+        <div class="skill-row"><h3>Developing focus</h3><p>SOC workflows · Wazuh SIEM · Azure · Microsoft Entra ID · Penetration testing methodology</p></div>
+        <div class="skill-row"><h3>Professional</h3><p>Documentation · Team coordination · Data handling · Communication · Customer support</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-experience section-anchor" id="experience">
+    <div class="container">
+      <div class="section-heading"><div><p class="eyebrow">05 / EXPERIENCE</p><h2>Professional experience.</h2></div><p>Experience across public service, administration, field operations and customer-facing roles.</p></div>
+      <div class="experience-list">
+        <article class="experience-item"><div class="experience-date">National Service</div><div><h3>National Service Personnel</h3><p class="experience-org">Coronation Insurance · Ghana</p><p>Supported insurance and administrative operations, including policy documentation, certificate printing, filing and records management.</p></div></article>
+        <article class="experience-item"><div class="experience-date">May – Jul 2024</div><div><h3>IT &amp; Administrative Intern</h3><p class="experience-org">Ghana Revenue Authority</p><p>Supported IT and administrative activities and gained experience in a public-sector working environment.</p></div></article>
+        <article class="experience-item"><div class="experience-date">Feb – Apr 2024</div><div><h3>Field Supervisor, 2024 Integrated Business Establishment Survey</h3><p class="experience-org">Ghana Statistical Service</p><p>Supervised field activities, coordinated enumerators and supported accurate data collection and reporting.</p></div></article>
+        <article class="experience-item"><div class="experience-date">Oct 2016 – Jan 2017</div><div><h3>Business Advisor</h3><p class="experience-org">AirtelTigo</p><p>Provided customer support, product guidance and assistance with service activation.</p></div></article>
+        <article class="experience-item"><div class="experience-date">Dec 2016</div><div><h3>Presiding Officer, 2016 Elections</h3><p class="experience-org">Electoral Commission of Ghana</p><p>Supported polling station operations and adherence to electoral procedures.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-education section-anchor" id="education">
+    <div class="container two-column">
+      <div><p class="eyebrow">06 / EDUCATION</p><h2>Academic background.</h2>
+        <article class="education-item"><span class="education-date">2026 · STATUS UPDATE</span><h3>MSc Digital Forensics and Cybersecurity</h3><p>Ghana Institute of Management and Public Administration (GIMPA)</p><p class="status-note">Final-semester examinations completed in November 2026. Formal completion confirmation pending.</p></article>
+        <article class="education-item"><span class="education-date">2022 – 2025</span><h3>BSc Computer Science</h3><p>Regent University College of Science and Technology, Ghana</p></article>
+        <article class="education-item"><span class="education-date">2012 – 2015</span><h3>General Science</h3><p>Collins Senior High School, Ghana</p></article>
+      </div>
+      <div><p class="eyebrow">07 / CERTIFICATIONS</p><h2>Courses &amp; certificates.</h2>
+        <ul class="cert-list">
+          <li><strong>Introduction to Cybersecurity</strong><span>Cisco Networking Academy · Dec 2025</span></li>
+          <li><strong>Introduction to OSINT</strong><span>Security Blue Team · 2026</span></li>
+          <li><strong>Introduction to Network Analysis</strong><span>Security Blue Team · 2026</span></li>
+          <li><strong>Google Data Analytics Professional Certificate</strong><span>Google</span></li>
+          <li><strong>Workplace Performance &amp; Basic Project Management</strong><span>CareerEssentials</span></li>
+          <li><strong>Leadership &amp; Ethics</strong><span>CareerEssentials</span></li>
+          <li><strong>Digital Identity &amp; Online Presence</strong><span>CareerEssentials</span></li>
         </ul>
       </div>
-    </article>
-
-    <article class="job">
-      <div class="date">February – April 2024</div>
-      <div>
-        <h3>Field Supervisor, 2024 Integrated Business Establishment Survey</h3>
-        <div class="company">Ghana Statistical Service</div>
-        <ul>
-          <li>Supervised field officers and coordinated daily activities.</li>
-          <li>Ensured accurate data collection and timely reporting.</li>
-          <li>Enforced compliance with survey guidelines.</li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="job">
-      <div class="date">October 2016 – January 2017</div>
-      <div>
-        <h3>Business Advisor</h3>
-        <div class="company">AirtelTigo</div>
-        <ul>
-          <li>Provided customer support and product guidance.</li>
-          <li>Assisted in service activation and client engagement.</li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="job">
-      <div class="date">December 2016</div>
-      <div>
-        <h3>Presiding Officer, 2016 Presidential and Parliamentary Elections</h3>
-        <div class="company">Electoral Commission of Ghana</div>
-        <ul>
-          <li>Managed polling station operations.</li>
-          <li>Ensured order, transparency and adherence to electoral procedures.</li>
-        </ul>
-      </div>
-    </article>
-
-  </div>
-</div>
-</section>
-
-<section id="skills">
-<div class="container">
-  <div class="eyebrow">CAPABILITIES</div>
-  <h2>Skills &amp; Knowledge</h2>
-  <div class="cards">
-    <article class="card"><div class="number">01</div><h3>Systems Administration</h3><p>Windows and Linux system administration, troubleshooting and IT support.</p></article>
-    <article class="card"><div class="number">02</div><h3>Networking &amp; Security</h3><p>Network fundamentals, network security and introductory network analysis.</p></article>
-    <article class="card"><div class="number">03</div><h3>Digital Investigation</h3><p>Basic OSINT techniques and developing knowledge in digital forensics.</p></article>
-    <article class="card"><div class="number">04</div><h3>Productivity &amp; Design</h3><p>Microsoft Office, Adobe Photoshop and Canva.</p></article>
-    <article class="card"><div class="number">05</div><h3>Technical Operations</h3><p>Audio-visual systems and sound systems.</p></article>
-    <article class="card"><div class="number">06</div><h3>Professional Skills</h3><p>Teamwork, coordination, documentation and customer support.</p></article>
-  </div>
-</div>
-</section>
-
-<section class="soft" id="projects">
-<div class="container">
-  <div class="eyebrow">PRACTICAL LEARNING</div>
-  <h2>Projects &amp; Home Lab</h2>
-  <p>Personal lab activities used to develop practical IT and cybersecurity knowledge.</p>
-  <div class="cards">
-    <article class="card">
-      <div class="number">PERSONAL LAB · 01</div>
-      <h3>Proxmox Virtualisation</h3>
-      <p>Configured a personal virtualisation environment to host and manage virtual machines for IT and cybersecurity learning.</p>
-      <div class="tags"><span>Proxmox</span><span>Virtualisation</span></div>
-    </article>
-    <article class="card">
-      <div class="number">PERSONAL LAB · 02</div>
-      <h3>Windows Server &amp; Active Directory</h3>
-      <p>Built a Windows Server 2022 domain environment and connected a Windows 11 client to practise directory services and basic administration.</p>
-      <div class="tags"><span>Windows Server</span><span>Active Directory</span></div>
-    </article>
-    <article class="card">
-      <div class="number">PERSONAL LAB · 03</div>
-      <h3>Kali Linux Environment</h3>
-      <p>Use Kali Linux virtual machines to practise networking, security tools and authorised cybersecurity exercises.</p>
-      <div class="tags"><span>Kali Linux</span><span>VMware</span></div>
-    </article>
-  </div>
-  <p><small>These are personal learning activities, not professional client engagements.</small></p>
-</div>
-</section>
-
-<section id="education">
-<div class="container two-col">
-  <div>
-    <div class="eyebrow">ACADEMIC BACKGROUND</div>
-    <h2>Education</h2>
-    <div class="education-item">
-      <div class="number">IN PROGRESS</div>
-      <h3>MSc Cybersecurity &amp; Digital Forensics</h3>
-      <p>Ghana Institute of Management and Public Administration (GIMPA)</p>
     </div>
-    <div class="education-item">
-      <div class="number">2022 – 2025</div>
-      <h3>BSc Computer Science</h3>
-      <p>Regent University College of Science and Technology, Ghana</p>
-      <small>Relevant courses: Networks and Data Communication, Data Structures and Algorithms, Computer Architecture, Computer Security, Mathematical Modeling and Simulation, Calculus and Cloud Computing.</small>
-    </div>
-    <div class="education-item">
-      <div class="number">2012 – 2015</div>
-      <h3>General Science</h3>
-      <p>Collins Senior High School, Ghana</p>
-      <small>Physics, Chemistry, Elective Mathematics and Biology.</small>
-    </div>
-  </div>
+  </section>
 
-  <div>
-    <div class="eyebrow">CONTINUOUS LEARNING</div>
-    <h2>Certifications</h2>
-    <div class="cert-item"><strong>Introduction to Cybersecurity</strong><span>Cisco Networking Academy · December 2025</span></div>
-    <div class="cert-item"><strong>Introduction to OSINT</strong><span>Security Blue Team · 2026</span></div>
-    <div class="cert-item"><strong>Introduction to Network Analysis</strong><span>Security Blue Team · 2026</span></div>
-    <div class="cert-item"><strong>Google Data Analytics Professional Certificate</strong><span>Google</span></div>
-    <div class="cert-item"><strong>Workplace Performance &amp; Basic Project Management</strong><span>CareerEssentials</span></div>
-    <div class="cert-item"><strong>Leadership &amp; Ethics</strong><span>CareerEssentials</span></div>
-    <div class="cert-item"><strong>Digital Identity &amp; Online Presence</strong><span>CareerEssentials</span></div>
-  </div>
-</div>
-</section>
+  <section class="section section-community">
+    <div class="container community-wrap"><div><p class="eyebrow">08 / COMMUNITY</p><h2>Leadership &amp; service.</h2></div><div><p>Community involvement at Seekers of the Truth Ministries, Kasoa, including service as a Deacon, Director of Music Ministry, Head of Sound &amp; Audio-Visual, Head of IT, Youth President and committee leadership roles.</p><p class="community-note">Leadership and service have strengthened my communication, coordination and sense of responsibility.</p></div></div>
+  </section>
 
-<section class="soft">
-<div class="container">
-  <div class="eyebrow">LEADERSHIP &amp; SERVICE</div>
-  <h2>Community Involvement</h2>
-  <p>Leadership and service responsibilities at Seekers of the Truth Ministries, Kasoa.</p>
-  <div class="pills">
-    <span>Deacon</span>
-    <span>Director, Music Ministry</span>
-    <span>Head, Sound &amp; Audio-Visual</span>
-    <span>Head, IT Department</span>
-    <span>Youth President</span>
-    <span>Events Committee Leader</span>
-    <span>Prayer Committee Member</span>
-  </div>
-</div>
-</section>
-
-<section class="contact" id="contact">
-<div class="container two-col">
-  <div>
-    <div class="eyebrow" style="color:#91b8ff">LET'S CONNECT</div>
-    <h2>Open to learning, collaboration and new opportunities.</h2>
-    <p>For professional enquiries and conversations around IT, cybersecurity and digital forensics, feel free to get in touch.</p>
-  </div>
-  <div class="contact-box">
-    <small>EMAIL</small>
-    <a href="mailto:koomsonjere@gmail.com">koomsonjere@gmail.com</a>
-    <small>LOCATION</small>
-    <p>Kasoa, Ghana</p>
-    <small>LINKEDIN</small>
-    <p>https://www.linkedin.com/in/jeremiah-koomson-7499a7111/.</p>
-  </div>
-</div>
-</section>
+  <section class="contact-section section-anchor" id="contact">
+    <div class="container contact-wrap"><div><p class="eyebrow">09 / CONTACT</p><h2>Let's connect.</h2><p>I'm open to entry-level opportunities, professional conversations, learning communities and collaboration in cybersecurity and IT.</p></div><div class="contact-details"><a href="mailto:koomsonjere@gmail.com"><span>Email</span><strong>koomsonjere@gmail.com ↗</strong></a><a href="https://www.linkedin.com/in/jeremiah-koomson-7499a7111/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>Connect professionally ↗</strong></a><div><span>Location</span><strong>Kasoa, Ghana</strong></div></div></div>
+  </section>
 </main>
-
-<footer>
-<div class="container">
-  <span>© <span id="year"></span> Jeremiah Koomson</span>
-  <span>Always learning. Always developing.</span>
-</div>
-</footer>
-<script>
-document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+<footer class="site-footer"><div class="container footer-inner"><span>© <span id="year"></span> Jeremiah Koomson</span><span>Cybersecurity · Continuous learning · Practical work</span><a href="#home">Back to top ↑</a></div></footer>
 </body>
 </html>

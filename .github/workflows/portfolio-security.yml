@@ -1,0 +1,40 @@
+name: Portfolio security checks
+
+on:
+  push:
+    branches: [portfolio-upgrade]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-checks:
+    name: portfolio-security-checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Run static security and link checks
+        run: python3 scripts/security_check.py
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Install browser test runner
+        run: npm install --no-save --no-package-lock playwright@1.56.1
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser smoke tests
+        run: node scripts/browser_smoke_test.mjs

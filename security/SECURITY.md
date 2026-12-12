@@ -9,7 +9,7 @@ This repository contains a static portfolio website. It does not intentionally c
 - The homepage and JEHSL case study use a restrictive meta-delivered Content Security Policy (CSP): same-origin scripts, styles, images and fonts; no connections, frames, media, objects or workers; no forms; no base URL override; and HTTPS upgrade for insecure resource requests.
 - Both pages set a restrictive referrer policy.
 - External profile links opened in a new tab use `rel="noopener noreferrer"`.
-- A GitHub Actions workflow runs repository-level checks for CSP presence, inline script/event-handler regressions, unsafe JavaScript patterns, broken local links and missing local assets.
+- A GitHub Actions workflow runs repository-level checks for CSP and referrer policy, inline script/style/event-handler regressions, unsafe JavaScript DOM/code-execution patterns, broken local links, remote CSS resources, common high-confidence secret formats and missing local assets. The secret-pattern scan is intentionally lightweight and does not replace GitHub secret scanning or a dedicated scanner.
 - Dependabot checks GitHub Actions workflow dependencies for updates.
 
 ## Hosting limitations
@@ -39,7 +39,7 @@ Do not add a second, conflicting CSP at a proxy without testing it. Multiple CSP
 The repository workflow performs source-level checks. A passing workflow is not a penetration test and does not prove the deployed site is free of vulnerabilities.
 
 Before describing the live site as security-reviewed:
-1. Run the workflow and resolve any failures.
+1. Run the workflow and resolve any failures, including the expanded source and secret-pattern checks.
 2. Review the deployed site's HTTP response headers and TLS configuration.
 3. Check the deployed pages and downloadable CV in a browser.
 4. Reassess after adding forms, analytics, third-party scripts, embedded content, authentication or any backend service.

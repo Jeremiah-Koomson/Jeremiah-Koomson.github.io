@@ -10,12 +10,13 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-HTML_FILES = [Path("index.html"), Path("projects/jehsl.html")]
+HTML_FILES = sorted(path.relative_to(ROOT) for path in ROOT.rglob("*.html") if ".git" not in path.parts)
 TEXT_SUFFIXES = {".html", ".css", ".js", ".json", ".md", ".py", ".yml", ".yaml", ".toml", ".txt"}
 REQUIRED_CSP = [
     "default-src 'self'", "base-uri 'none'", "connect-src 'none'",
     "form-action 'none'", "frame-src 'none'", "object-src 'none'",
-    "script-src 'self'", "style-src 'self'", "upgrade-insecure-requests",
+    "font-src 'self'", "img-src 'self'", "script-src 'self'",
+    "style-src 'self'", "worker-src 'none'", "upgrade-insecure-requests",
 ]
 SECRET_PATTERNS = [
     (re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"), "private-key material"),
@@ -88,7 +89,8 @@ def read_text(path):
     except (OSError, UnicodeError):
         return ""
 
-# Validate the published HTML pages and their local references.
+# Validate every HTML page and its local references.
+check(bool(HTML_FILES), "No HTML pages found to validate.")
 for relpath in HTML_FILES:
     file = ROOT / relpath
     check(file.is_file(), f"Missing HTML page: {relpath}")
@@ -151,7 +153,7 @@ for relpath in HTML_FILES:
                   f"{relpath}: missing target anchor in {raw_url}")
 
 # Check local JavaScript for common unsafe DOM/code-execution sinks.
-for js in (ROOT / "assets/js").glob("*.js"):
+for js in (ROOT / "assets/js").rglob("*.js"):
     source = read_text(js)
     for pattern, label in [
         (r"\beval\s*\(", "eval()"),
@@ -164,7 +166,7 @@ for js in (ROOT / "assets/js").glob("*.js"):
         check(not re.search(pattern, source), f"{js.relative_to(ROOT)}: {label} found.")
 
 # Local stylesheets must not silently introduce remote imports or resources.
-for css in (ROOT / "assets/css").glob("*.css"):
+for css in (ROOT / "assets/css").rglob("*.css"):
     source = read_text(css)
     check(not re.search(r"@import\s+(?:url\()?\s*['\"]?https?://", source, re.I),
           f"{css.relative_to(ROOT)}: remote CSS @import found.")

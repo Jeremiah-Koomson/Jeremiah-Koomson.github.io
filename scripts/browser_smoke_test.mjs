@@ -33,7 +33,7 @@ try {
 
   const home = await page.goto(base, { waitUntil: "networkidle" });
   if (!home?.ok()) throw new Error(`Homepage returned HTTP ${home?.status()}`);
-  if (await page.title() !== "Jeremiah Koomson | Cybersecurity") throw new Error("Homepage title mismatch.");
+  if (await page.title() !== "Jeremiah Koomson | Computer Science & Cybersecurity") throw new Error("Homepage title mismatch.");
 
   const menu = page.locator(".menu-toggle");
   const nav = page.locator("#primary-nav");

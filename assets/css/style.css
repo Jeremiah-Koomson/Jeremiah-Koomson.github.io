@@ -1294,6 +1294,11 @@ body { background:var(--bg); color:var(--text); font-family:Arial,Helvetica,sans
 .certificate-group p { display:flex; justify-content:space-between; gap:15px; color:#303a31; font-size:.88rem; line-height:1.5; margin:8px 0; }
 .certificate-group time { white-space:nowrap; color:#73796f; font-size:.75rem; }
 .learning-section { padding:85px 0; background:var(--paper-light); }
+.skills-section { background:#f3f0e8; }
+.skills-groups { border-top:1px solid var(--line); }
+.skills-group { padding:18px 0; border-bottom:1px solid var(--line); }
+.skills-group h3 { margin:0 0 7px; color:var(--ink); font-family:Georgia,serif; font-size:1.2rem; font-weight:500; }
+.skills-group p { margin:0; color:var(--muted); line-height:1.75; }
 .learning-grid,.personal-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:80px; }
 .learning-grid>div:last-child p,.personal-grid>div:last-child p { color:var(--muted); line-height:1.8; }
 .personal-section { padding:85px 0; background:#dedfd4; }

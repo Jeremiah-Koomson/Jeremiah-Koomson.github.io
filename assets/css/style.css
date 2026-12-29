@@ -1108,3 +1108,14 @@ img {
     animation:none!important
   }
 }
+
+/* Experience detail lists */
+.experience-bullets {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: .82rem;
+}
+.experience-bullets li {
+  padding: 2px 0;
+}
